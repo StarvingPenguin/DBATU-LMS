@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBATU LMS - My Academic Grades</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Base Stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- Feather Icons Dependency -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <!-- External Chart.js Library injection natively tracking analytical metrics structurally -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    
+    <!-- Standard Validated Header Node -->
+    <header class="navbar">
+        <div class="logo"><a href="../index.html">DBATU <span>LMS</span></a></div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="announcements.html">Announcements</a></li>
+            <li><a href="contact.html">Support</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div style="display: flex; align-items: center; gap: 1rem; cursor: pointer;" class="user-profile-trigger">
+                <span style="color: var(--bg-color); font-weight: 500;" class="user-name">John Doe</span>
+                <div style="width: 40px; height: 40px; border-radius: 50%; background-color: var(--accent-color); color: var(--primary-color); display: flex; align-items: center; justify-content: center; font-weight: 700;" class="user-avatar">JD</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        
+        <!-- Active Sidebar Map tracking flow correctly -->
+        <aside class="sidebar">
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html"><i data-feather="grid" style="margin-right: 12px; width: 20px;"></i> Dashboard</a></li>
+                <li><a href="courses.html"><i data-feather="book-open" style="margin-right: 12px; width: 20px;"></i> My Courses</a></li>
+                <li><a href="assignment.html"><i data-feather="file-text" style="margin-right: 12px; width: 20px;"></i> Assignments</a></li>
+                <li><a href="grades.html" class="active"><i data-feather="award" style="margin-right: 12px; width: 20px;"></i> Grades</a></li>
+                <li><a href="announcements.html"><i data-feather="bell" style="margin-right: 12px; width: 20px;"></i> Announcements</a></li>
+                <li><a href="forum.html"><i data-feather="message-square" style="margin-right: 12px; width: 20px;"></i> Discussion Forums</a></li>
+                <li><a href="profile.html"><i data-feather="user" style="margin-right: 12px; width: 20px;"></i> Profile</a></li>
+                <li style="margin-top: 3rem;"><a href="javascript:void(0);" onclick="['userName','userEmail','userRole','userDepartment','userEnrollment'].forEach(k=>localStorage.removeItem(k)); window.location.href='../index.html';" style="color: #ef4444;"><i data-feather="log-out" style="margin-right: 12px; width: 20px;"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Root Content Body Block -->
+        <main class="dashboard-content" style="display: flex; flex-direction: column;">
+            
+            <!-- Flexible contextual block isolating the Filter against the dynamically created CSS Circular Matrix -->
+            <div class="grades-header-wrapper">
+                <div class="grades-title-area">
+                    <h1 class="grades-title">Academic Performance</h1>
+                    <select id="semesterFilter" class="grades-filter">
+                        <option value="Sem 3">Semester 3</option>
+                        <option value="Sem 4">Semester 4 (Current Track)</option>
+                        <option value="Sem 5">Semester 5</option>
+                    </select>
+                </div>
+
+                <div class="overall-progress-card">
+                    <!-- Native CSS conic gradient logic replaces heavy JS loops flawlessly -->
+                    <div class="progress-circle" id="completionCircle">
+                        <span class="progress-value" id="completionValue">75%</span>
+                    </div>
+                    <div class="progress-info">
+                        <h4>Overall Completion</h4>
+                        <p>Semester Track Metrics</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Direct Data Table Render Node capturing 6 dynamically generated subjects successfully -->
+            <div class="grades-table-container">
+                <table class="grades-table" id="gradesTable">
+                    <thead>
+                        <tr>
+                            <th>Subject Name</th>
+                            <th>Assignment <span style="color:#94a3b8; font-weight: 400; text-transform: none;">(Max 30)</span></th>
+                            <th>Internal Exam <span style="color:#94a3b8; font-weight: 400; text-transform: none;">(Max 20)</span></th>
+                            <th>Quiz Marks <span style="color:#94a3b8; font-weight: 400; text-transform: none;">(Max 10)</span></th>
+                            <th>Total Average <span style="color:#94a3b8; font-weight: 400; text-transform: none;">(Max 100)</span></th>
+                            <th>Current Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gradesBody">
+                        <!-- Instantiated inherently via attached script files executing standard table row mappings reliably -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Dynamic Graphical Feedback Logic Container -->
+            <div class="chart-container-card">
+                <h2 class="chart-header">Performance Analytics (Aggregated Marks per Subject)</h2>
+                <!-- Relative height bounds securely fix standard Chart.js runaway structural scaling rendering issues -->
+                <div style="position: relative; height: 350px; width: 100%;">
+                    <canvas id="marksChart"></canvas>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Boot Sequence -->
+    <script>feather.replace();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+<script src="../js/mobile.js"></script>
+<script src="../js/branding.js?v=4"></script>
+<script src="../js/grades.js"></script>
+</body>
+</html>
+
+
+
+
+
+

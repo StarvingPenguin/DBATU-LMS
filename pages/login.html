@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DBATU LMS - Sign In to Your Account">
+    <title>DBATU LMS - Login</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Base Stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            <a href="../index.html">
+                DBATU <span>LMS</span>
+            </a>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="#">Courses</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <a href="login.html" class="btn btn-outline" style="border-color: var(--accent-color); color: var(--accent-color)">Login</a>
+            <a href="register.html" class="btn btn-primary">Register</a>
+        </div>
+    </header>
+
+    <!-- Main Content Area: Centered Authentication Card -->
+    <main class="page-content auth-page">
+        <div class="auth-card">
+            <div class="logo" style="display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 2rem;">
+                <a href="../index.html" style="margin-bottom: 0.3rem;">DBATU <span>LMS</span></a>
+                <span style="font-size: 0.85rem; color: #64748b; font-weight: 400; font-family: 'Poppins', sans-serif;">Dr. Babasaheb Ambedkar Technological University, Lonere</span>
+            </div>
+            
+            <h2 style="margin-bottom: 1.5rem; font-family: var(--font-heading); color: var(--primary-color);">Welcome Back</h2>
+            
+            <!-- Global error summary for form validation -->
+            <div id="errorSummary" class="error-summary">
+                Please fix the errors below before continuing.
+            </div>
+
+            <form id="loginForm" class="auth-form" action="#" method="POST" novalidate>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your university email" autocomplete="email">
+                    <div id="emailError" class="error-message">Email is required.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password">
+                        <button type="button" id="togglePassword" class="password-toggle">Show</button>
+                    </div>
+                    <div id="passwordError" class="error-message">Password is required.</div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" name="remember" id="remember">
+                        Remember Me
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+
+            <div class="auth-links">
+                Don't have an account? <a href="register.html">Register here</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <div class="logo">
+                    <a href="../index.html">
+                        DBATU <span>LMS</span>
+                    </a>
+                </div>
+                <p class="footer-desc">Empowering Dr. Babasaheb Ambedkar Technological University students with world-class digital education, seamless collaboration, and interactive online courses.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="#">Courses</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <ul class="footer-contact">
+                    <li><strong>Address:</strong> Vidyavihar, Lonere, Maharashtra 402103</li>
+                    <li><strong>Email:</strong> support@dbatu.ac.in</li>
+                    <li><strong>Phone:</strong> +91 02140 275 142</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 DBATU LMS. Dr. Babasaheb Ambedkar Technological University, Lonere. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Form Validation Script -->
+    <script src="../js/login.js"></script>
+<script src="../js/mobile.js"></script>
+<script src="../js/branding.js?v=2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+</body>
+</html>
+
+
+
+

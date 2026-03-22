@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DBATU LMS - Create an Account">
+    <title>DBATU LMS - Register</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Base Stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Specific layouts for the register form card */
+        .register-card { max-width: 650px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; gap: 0; } }
+        
+        .radio-group label {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <a href="../index.html">
+                DBATU <span>LMS</span>
+            </a>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="#">Courses</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <a href="login.html" class="btn btn-outline" style="border-color: rgba(255,255,255,0.4)">Login</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-content auth-page">
+        <div class="auth-card register-card">
+            <h2 style="margin-bottom: 0.5rem; font-family: var(--font-heading); color: var(--primary-color);">Create an Account</h2>
+            <p style="color: #64748b; margin-bottom: 2rem; font-size: 0.95rem;">Join the DBATU Learning Management System.</p>
+            
+            <div id="errorSummary" class="error-summary">Please fix the errors below before continuing.</div>
+
+            <form id="registerForm" class="auth-form" action="#" method="POST" novalidate>
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name">
+                    <div id="nameError" class="error-message">Full Name is required.</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="enrollmentNo">University Enrollment Number</label>
+                        <input type="text" id="enrollmentNo" name="enrollmentNo" placeholder="e.g., 2023123456">
+                        <div id="enrollmentError" class="error-message">Enrollment Number is required.</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="name@dbatu.ac.in">
+                        <div id="emailError" class="error-message">Email is required.</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department" name="department">
+                            <option value="">Select your department</option>
+                            <option value="Computer Engineering">Computer Engineering</option>
+                            <option value="Mechanical">Mechanical</option>
+                            <option value="Civil">Civil</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="MBA">MBA</option>
+                            <option value="MCA">MCA</option>
+                        </select>
+                        <div id="departmentError" class="error-message">Please select a department.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Role</label>
+                        <div class="radio-group" style="display: flex; gap: 1.5rem; margin-top: 1rem; padding: 0.5rem 0;">
+                            <label style="display: flex; align-items: center; gap: 0.4rem; font-weight: 400;">
+                                <input type="radio" name="role" value="Student"> Student
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.4rem; font-weight: 400;">
+                                <input type="radio" name="role" value="Faculty"> Faculty
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.4rem; font-weight: 400;">
+                                <input type="radio" name="role" value="Admin"> Admin
+                            </label>
+                        </div>
+                        <div id="roleError" class="error-message">Please select a role.</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Create robust password">
+                        <div id="passwordError" class="error-message">Password is required.</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password">
+                        <div id="confirmError" class="error-message">Please confirm your password.</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="margin-top: 1rem; padding: 1rem;">Register Now</button>
+            </form>
+
+            <div class="auth-links" style="margin-top: 1.5rem; text-align: center;">
+                Already have an account? <a href="login.html">Login here</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Area (Abridged to save space on auth forms, though linking properly) -->
+    <footer class="footer" style="padding: 1.5rem 5%;">
+        <div class="footer-bottom" style="border: none; padding: 0;">
+            <p>&copy; 2026 DBATU LMS. Dr. Babasaheb Ambedkar Technological University, Lonere. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Form Validation Script -->
+    <script src="../js/register.js"></script>
+<script src="../js/mobile.js"></script>
+<script src="../js/branding.js?v=2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase-config.js"></script>
+</body>
+</html>
+
+
+
+

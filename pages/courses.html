@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DBATU LMS - Comprehensive Course Catalog">
+    <title>DBATU LMS - Course Catalog</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Base Stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            <a href="../index.html">DBATU <span>LMS</span></a>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="courses.html" style="color: var(--accent-color)">Courses</a></li>
+            <li><a href="announcements.html">Announcements</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <!-- Simulated Active User Profile -->
+            <div style="display: flex; align-items: center; gap: 1rem; cursor: pointer;" class="user-profile-trigger">
+                <span style="color: var(--bg-color); font-weight: 500;" class="user-name">John Doe</span>
+                <div style="width: 40px; height: 40px; border-radius: 50%; background-color: var(--accent-color); color: var(--primary-color); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem;" class="user-avatar">JD</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-content" style="padding: 3rem 5%; min-height: calc(100vh - 80px); background-color: #f8fafc;">
+        <div style="margin-bottom: 2.5rem;">
+            <h1 style="font-family: var(--font-heading); font-size: 2.5rem; color: var(--primary-color); margin-bottom: 0.5rem;">Course Catalog</h1>
+            <p style="color: #64748b; font-size: 1.1rem;">Explore the comprehensive range of engineering courses offered by DBATU.</p>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="controls-toolbar">
+            <div class="search-box">
+                <i data-feather="search" class="search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search by course name or keyword...">
+            </div>
+            <div class="filter-dropdowns">
+                <select id="departmentFilter" class="filter-select">
+                    <option value="all">All Departments</option>
+                    <option value="Computer Engineering">Computer Engineering</option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                    <option value="Civil Engineering">Civil Engineering</option>
+                    <option value="Electronics Engineering">Electronics Engineering</option>
+                    <option value="Applied Sciences">Applied Sciences</option>
+                </select>
+                <select id="semesterFilter" class="filter-select">
+                    <option value="all">All Semesters</option>
+                    <option value="Sem 3">Semester 3</option>
+                    <option value="Sem 4">Semester 4</option>
+                    <option value="Sem 5">Semester 5</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 3-Column Grid for Courses - rendered dynamically by courses.js -->
+        <div class="course-grid catalog-grid" id="courseGrid">
+            <!-- Course cards are generated dynamically by courses.js -->
+        </div>
+        
+        <!-- Empty State Message -->
+        <div id="noResultsMessage" style="display: none; text-align: center; padding: 5rem 2rem; color: #64748b; background-color: white; border-radius: 12px; margin-top: 2rem;">
+            <i data-feather="search" style="width: 48px; height: 48px; margin-bottom: 1rem; color: #cbd5e1;"></i>
+            <h3 style="font-family: var(--font-heading); color: var(--primary-color); font-size: 1.5rem;">No courses found</h3>
+            <p>Try adjusting your search keywords or removing some filters.</p>
+        </div>
+    </main>
+
+    <!-- Footer Area -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <div class="logo">
+                    <a href="../index.html">DBATU <span>LMS</span></a>
+                </div>
+                <p class="footer-desc">Empowering Dr. Babasaheb Ambedkar Technological University students with world-class digital education.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <ul class="footer-contact">
+                    <li><strong>Address:</strong> Vidyavihar, Lonere, Maharashtra 402103</li>
+                    <li><strong>Email:</strong> support@dbatu.ac.in</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 DBATU LMS. Dr. Babasaheb Ambedkar Technological University, Lonere. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>feather.replace();</script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/mobile.js"></script>
+    <script src="../js/branding.js?v=3"></script>
+    <script src="../js/courses.js?v=3"></script>
+</body>
+</html>
+
+
+
+
+
+

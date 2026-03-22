@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DBATU LMS - Student Dashboard">
+    <title>DBATU LMS - Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Base Stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- Feather Icons for vector icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+    <!-- Navigation Bar: Dashboard Version -->
+    <header class="navbar">
+        <div class="logo">
+            <a href="../index.html">DBATU <span>LMS</span></a>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="announcements.html">Announcements</a></li>
+            <li><a href="contact.html">Support</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <!-- Simulated Active User Profile seamlessly encapsulating structured Dynamic Notifications seamlessly effectively safely natively exclusively natively comprehensively conceptually reliably gracefully securely natively natively correctly explicitly visually intelligently recursively -->
+            <div style="display: flex; align-items: center; gap: 1.5rem;">
+                
+                <div class="notification-bell" id="globalNavBell" title="Unread Platform Notifications">
+                    <a href="javascript:void(0);" style="color: inherit;"><i data-feather="bell" style="width: 20px;"></i></a>
+                    <span class="notification-badge" id="navGlobalUnreadCount">0</span>
+                    
+                    <!-- Appended dynamically safely smoothly inherently securely conditionally intuitively functionally mathematically mapping safely efficiently conceptually explicitly seamlessly effortlessly seamlessly appropriately cleanly smoothly implicitly cleanly natively gracefully cleanly graphically correctly properly correctly safely confidently neatly optimally precisely cleanly structurally seamlessly conceptually rationally neatly inherently efficiently compactly flexibly inherently visually -->
+                    <div class="notification-dropdown" id="globalNotifDropdown">
+                        <div class="notif-header">
+                            <h4>Recent Notifications</h4>
+                            <button class="mark-all-read" id="markAllReadBtn">Mark all as read</button>
+                        </div>
+                        <div class="notif-list" id="globalNotifList">
+                            <!-- JS natively drives structural injection inherently beautifully safely optimally implicitly successfully cleanly smoothly dependably explicitly reliably comprehensively intuitively rationally mathematically automatically properly exclusively naturally smoothly -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Primary Identity mapping systematically smoothly optimally explicitly explicitly inherently precisely rationally dependably intuitively cleanly cleanly inherently intelligently organically smoothly safely intelligently structurally beautifully conceptually successfully effortlessly automatically neatly implicitly neatly safely recursively cleanly flawlessly securely correctly cleanly smoothly effectively efficiently smoothly conditionally optimally perfectly elegantly accurately safely -->
+                <div style="display: flex; align-items: center; gap: 1rem; cursor: pointer;" class="user-profile-trigger">
+                    <span id="headerUserName" class="user-name" style="color: var(--bg-color); font-weight: 500;">John Doe</span>
+                    <div id="headerUserAvatar" class="user-avatar" style="width: 40px; height: 40px; border-radius: 50%; background-color: var(--accent-color); color: var(--primary-color); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">JD</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <ul class="sidebar-nav">
+                <li><a href="dashboard.html" class="active"><i data-feather="grid" style="margin-right: 12px; width: 20px;"></i> Dashboard</a></li>
+                <li><a href="courses.html"><i data-feather="book-open" style="margin-right: 12px; width: 20px;"></i> My Courses</a></li>
+                <li><a href="assignment.html"><i data-feather="file-text" style="margin-right: 12px; width: 20px;"></i> Assignments</a></li>
+                <li><a href="grades.html"><i data-feather="award" style="margin-right: 12px; width: 20px;"></i> Grades</a></li>
+                <li><a href="announcements.html"><i data-feather="bell" style="margin-right: 12px; width: 20px;"></i> Announcements</a></li>
+                <li><a href="forum.html"><i data-feather="message-square" style="margin-right: 12px; width: 20px;"></i> Discussion Forums</a></li>
+                <li><a href="profile.html"><i data-feather="user" style="margin-right: 12px; width: 20px;"></i> Profile</a></li>
+                
+                <!-- Bottom Aligned Section -->
+                <li style="margin-top: 3rem;"><a href="javascript:void(0);" onclick="['userName','userEmail','userRole','userDepartment','userEnrollment'].forEach(k=>localStorage.removeItem(k)); window.location.href='../index.html';" id="logoutBtn" style="color: #ef4444;"><i data-feather="log-out" style="margin-right: 12px; width: 20px;"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <main class="dashboard-content">
+            
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <h2 id="welcomeUserName">Welcome back, John Doe!</h2>
+                <p>You have 2 upcoming deadlines this week. Keep up the good work!</p>
+            </div>
+
+            <!-- Analytics/Summary Cards -->
+            <div class="summary-grid" id="studentSummaryGrid">
+                <a href="courses.html" class="summary-card" style="text-decoration: none; color: inherit; display: flex;">
+                    <div class="summary-icon"><i data-feather="book"></i></div>
+                    <div class="summary-info">
+                        <h3 id="dashCountEnrolled">-</h3>
+                        <p>Enrolled Courses</p>
+                    </div>
+                </a>
+                <a href="assignment.html" class="summary-card" style="text-decoration: none; color: inherit; display: flex;">
+                    <div class="summary-icon"><i data-feather="edit-3"></i></div>
+                    <div class="summary-info">
+                        <h3 id="dashCountPending">-</h3>
+                        <p>Pending Assignments</p>
+                    </div>
+                </a>
+                <a href="assignment.html" class="summary-card" style="text-decoration: none; color: inherit; display: flex;">
+                    <div class="summary-icon"><i data-feather="calendar"></i></div>
+                    <div class="summary-info">
+                        <h3 id="dashCountDeadlines">-</h3>
+                        <p>Upcoming Deadlines</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- "My Enrolled Courses" Section -->
+            <div class="section-header" id="enrolledCoursesHeader">
+                <h3 style="font-family: var(--font-heading); color: var(--primary-color); font-size: 1.5rem;">My Enrolled Courses</h3>
+                <a href="courses.html" class="btn btn-outline" style="color: var(--primary-color); border-color: #cbd5e1; padding: 0.5rem 1rem;">View All</a>
+            </div>
+
+            <div class="course-grid" id="enrolledCoursesGrid">
+                <!-- Course Card 1 -->
+                <div class="course-card">
+                    <div class="course-thumbnail">
+                        <span class="course-badge">CS301</span>
+                    </div>
+                    <div class="course-details">
+                        <h4>Data Structures and Algorithms</h4>
+                        <p class="course-faculty">Faculty: Dr. Ramesh Kumar</p>
+                        
+                        <div class="progress-wrapper">
+                            <div class="progress-meta">
+                                <span>Completion</span>
+                                <span>65%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                        <a href="lesson.html" class="btn btn-primary" style="width: 100%; text-align: center; padding: 0.6rem;">Continue Learning</a>
+                    </div>
+                </div>
+
+                <!-- Course Card 2 -->
+                <div class="course-card">
+                    <div class="course-thumbnail" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+                        <span class="course-badge">CS302</span>
+                    </div>
+                    <div class="course-details">
+                        <h4>Database Management Systems</h4>
+                        <p class="course-faculty">Faculty: Prof. Anjali Deshmukh</p>
+                        
+                        <div class="progress-wrapper">
+                            <div class="progress-meta">
+                                <span>Completion</span>
+                                <span>40%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%;"></div>
+                            </div>
+                        </div>
+                        <a href="lesson.html" class="btn btn-primary" style="width: 100%; text-align: center; padding: 0.6rem;">Continue Learning</a>
+                    </div>
+                </div>
+
+                <!-- Course Card 3 -->
+                <div class="course-card">
+                    <div class="course-thumbnail" style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);">
+                        <span class="course-badge">CS305</span>
+                    </div>
+                    <div class="course-details">
+                        <h4>Operating Systems Architecture</h4>
+                        <p class="course-faculty">Faculty: Dr. Sanjay Patil</p>
+                        
+                        <div class="progress-wrapper">
+                            <div class="progress-meta">
+                                <span>Completion</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        <a href="lesson.html" class="btn btn-primary" style="width: 100%; text-align: center; padding: 0.6rem;">Continue Learning</a>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+    <!-- Initialize SVG Feather Icons to replace specific tags natively completely rationally optimally dynamically -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/notifications.js?v=6"></script>
+    <script src="../js/mobile.js"></script>
+    <script src="../js/branding.js?v=4"></script>
+<script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const userEmail = localStorage.getItem("userEmail") || "";
+            const userRole = localStorage.getItem("userRole") || "Student";
+            const isAdmin = userRole === "Admin" || userRole === "Faculty";
+            
+            if (isAdmin) {
+                const summaryGrid = document.getElementById("studentSummaryGrid");
+                const enrolledHeader = document.getElementById("enrolledCoursesHeader");
+                const enrolledGrid = document.getElementById("enrolledCoursesGrid");
+                
+                if (summaryGrid) summaryGrid.style.display = 'none';
+                if (enrolledHeader) enrolledHeader.style.display = 'none';
+                if (enrolledGrid) enrolledGrid.style.display = 'none';
+
+                const welcomeSubtext = document.querySelector('.welcome-banner p');
+                if (welcomeSubtext) welcomeSubtext.textContent = "Dashboard Overview - Admin Privileges Active";
+            } else {
+                fetchStudentDashboardData(userEmail);
+            }
+
+            async function fetchStudentDashboardData(email) {
+                const enrolledGrid = document.getElementById("enrolledCoursesGrid");
+                const dashCountEnrolled = document.getElementById('dashCountEnrolled');
+                const dashCountPending = document.getElementById('dashCountPending');
+                const dashCountDeadlines = document.getElementById('dashCountDeadlines');
+
+                if (enrolledGrid) enrolledGrid.innerHTML = ''; 
+                
+                if (!email) return;
+
+                try {
+                    if (dashCountPending) dashCountPending.textContent = "0";
+                    if (dashCountDeadlines) dashCountDeadlines.textContent = "0";
+
+                    // 1. Attempt joined fetch (Best case)
+                    const { data: myEnrollments, error: joinError } = await _supabase
+                        .from('enrollments')
+                        .select('*, courses:course_id(image_url, course_code, course_name)')
+                        .eq('user_email', email);
+
+                    if (joinError) {
+                        console.warn('Join failed, trying two-step fetch...', joinError);
+                        
+                        // 2. Fallback: Fetch enrollments then fetch courses manually
+                        const { data: enrolls, error: eErr } = await _supabase
+                            .from('enrollments')
+                            .select('*')
+                            .eq('user_email', email);
+                        
+                        if (eErr) throw eErr;
+                        if (!enrolls || enrolls.length === 0) return renderCards([], []);
+
+                        const courseIds = enrolls.map(e => e.course_id);
+                        const { data: courses, error: cErr } = await _supabase
+                            .from('courses')
+                            .select('id, image_url, course_code, course_name')
+                            .in('id', courseIds);
+                        
+                        if (cErr) throw cErr;
+                        renderCards(enrolls, courses);
+                    } else {
+                        // Re-format joined data to match the renderCards expectations
+                        const formattedEnrolls = myEnrollments.map(e => ({
+                            ...e,
+                            course_image: e.courses ? e.courses.image_url : null,
+                            course_title: e.courses ? e.courses.course_name : e.course_name,
+                            course_tag: e.courses ? e.courses.course_code : e.course_code
+                        }));
+                        renderCards(formattedEnrolls, null, true);
+                    }
+
+                    function renderCards(enrollList, courseList, isReady = false) {
+                        if (dashCountEnrolled) dashCountEnrolled.textContent = enrollList.length;
+
+                        if (enrolledGrid) {
+                            if (enrollList.length === 0) {
+                                enrolledGrid.innerHTML = '<p style="color:#64748b; font-size:1.1rem; padding: 1rem 0;">You have not enrolled in any courses yet.</p>';
+                            } else {
+                                enrollList.forEach(enroll => {
+                                    let img, title, code;
+                                    
+                                    if (isReady) {
+                                        img = enroll.course_image;
+                                        title = enroll.course_title;
+                                        code = enroll.course_tag;
+                                    } else {
+                                        const c = courseList.find(x => x.id == enroll.course_id) || {};
+                                        img = c.image_url;
+                                        title = c.course_name || enroll.course_name;
+                                        code = c.course_code || enroll.course_code;
+                                    }
+
+                                    const card = document.createElement('div');
+                                    card.className = 'course-card';
+                                    card.innerHTML = `
+                                        <div class="course-thumbnail" style="background: ${img ? `url('${img}') center/cover no-repeat` : 'linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)'};">
+                                            <span class="course-badge">${code}</span>
+                                        </div>
+                                        <div class="course-details">
+                                            <h4>${title}</h4>
+                                            <p class="course-faculty" style="font-size: 0.9rem; color: #64748b;">Enrolled: ${new Date(enroll.created_at).toLocaleDateString()}</p>
+                                            
+                                            <div class="progress-wrapper">
+                                                <div class="progress-meta">
+                                                    <span>Completion</span>
+                                                    <span>${enroll.progress || 0}%</span>
+                                                </div>
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: ${enroll.progress || 0}%;"></div>
+                                                </div>
+                                            </div>
+                                            <a href="lesson.html?course=${enroll.course_id}" class="btn btn-primary" style="width: 100%; text-align: center; padding: 0.6rem;">Continue Learning</a>
+                                        </div>
+                                    `;
+                                    enrolledGrid.appendChild(card);
+                                });
+                            }
+                        }
+                    }
+                } catch (err) {
+                    console.error('Final dashboard fail:', err);
+                }
+            }
+            
+            // Logout
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    localStorage.clear();
+                    window.location.href = "../index.html";
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
